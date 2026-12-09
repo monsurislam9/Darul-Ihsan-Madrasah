@@ -1,0 +1,6 @@
+{
+  "name": "দারুল ইহসান মাদরাসা ও কিন্ডারগার্টেন",
+  "description": "দারুল ইহসান মাদরাসা ও কিন্ডারগার্টেন — আধুনিক, অফলাইন-ফার্স্ট শিক্ষার্থী ও শিক্ষক ব্যবস্থাপনা, হাজিরা এবং ফি কালেকশন ওয়েব অ্যাপ।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

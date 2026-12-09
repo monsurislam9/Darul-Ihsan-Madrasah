@@ -1,0 +1,180 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Student profile, enrollment, and academic status",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 100 },
+        "nameEn": { "type": "string", "maxLength": 100 },
+        "fatherName": { "type": "string", "maxLength": 100 },
+        "motherName": { "type": "string", "maxLength": 100 },
+        "classId": { "type": "string", "maxLength": 50 },
+        "section": { "type": "string", "maxLength": 20 },
+        "roll": { "type": "number" },
+        "admissionDate": { "type": "string", "maxLength": 20 },
+        "guardianPhone": { "type": "string", "maxLength": 20 },
+        "address": { "type": "string", "maxLength": 255 },
+        "monthlyFee": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "inactive", "archived"] },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["id", "name", "fatherName", "motherName", "classId", "roll", "status"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Teacher profile, assigned subjects and classes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 100 },
+        "designation": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["active", "on-leave", "resigned"] },
+        "monthlySalary": { "type": "number" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["id", "name", "designation", "phone", "status"]
+    },
+    "ExamMark": {
+      "title": "ExamMark",
+      "description": "Examination marks record for students",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "examId": { "type": "string", "maxLength": 64 },
+        "studentId": { "type": "string", "maxLength": 64 },
+        "classId": { "type": "string", "maxLength": 50 },
+        "subjectId": { "type": "string", "maxLength": 64 },
+        "marksObtained": { "type": "number" },
+        "isAbsent": { "type": "boolean" },
+        "remarks": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "number" },
+        "updatedBy": { "type": "string", "maxLength": 100 }
+      },
+      "required": ["id", "examId", "studentId", "classId", "subjectId"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily student attendance record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 20 },
+        "session": { "type": "string", "enum": ["morning", "afternoon"] },
+        "studentId": { "type": "string", "maxLength": 64 },
+        "classId": { "type": "string", "maxLength": 50 },
+        "section": { "type": "string", "maxLength": 20 },
+        "roll": { "type": "number" },
+        "status": { "type": "string", "enum": ["present", "absent", "late", "leave"] },
+        "timestamp": { "type": "number" }
+      },
+      "required": ["id", "date", "session", "studentId", "classId", "status"]
+    },
+    "FeeTransaction": {
+      "title": "FeeTransaction",
+      "description": "Fee collection receipts and records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "receiptNo": { "type": "string", "maxLength": 64 },
+        "studentId": { "type": "string", "maxLength": 64 },
+        "studentName": { "type": "string", "maxLength": 100 },
+        "classId": { "type": "string", "maxLength": 50 },
+        "feeMonthYear": { "type": "string", "maxLength": 20 },
+        "feeType": { "type": "string", "maxLength": 50 },
+        "amountPaid": { "type": "number" },
+        "balanceRemaining": { "type": "number" },
+        "paymentMethod": { "type": "string", "maxLength": 30 },
+        "paymentDate": { "type": "string", "maxLength": 20 },
+        "collectorName": { "type": "string", "maxLength": 100 },
+        "timestamp": { "type": "number" }
+      },
+      "required": ["id", "receiptNo", "studentId", "amountPaid", "paymentDate"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Academic subject assigned to classes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 100 },
+        "classId": { "type": "string", "maxLength": 50 },
+        "fullMarks": { "type": "number" },
+        "passMarks": { "type": "number" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["id", "name", "classId", "fullMarks", "passMarks"]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Examination definition",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 100 },
+        "academicYear": { "type": "string", "maxLength": 20 },
+        "isPublished": { "type": "boolean" },
+        "startDate": { "type": "string", "maxLength": 20 },
+        "endDate": { "type": "string", "maxLength": 20 }
+      },
+      "required": ["id", "name", "academicYear", "isPublished"]
+    },
+    "SchoolSettings": {
+      "title": "SchoolSettings",
+      "description": "General settings and class definitions",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 150 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "address": { "type": "string", "maxLength": 255 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "academicYear": { "type": "string", "maxLength": 20 },
+        "muhtamimName": { "type": "string", "maxLength": 100 }
+      },
+      "required": ["name", "academicYear"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Student profiles and academic records"
+    },
+    "/teachers/{teacherId}": {
+      "schema": "Teacher",
+      "description": "Teacher profiles and assignments"
+    },
+    "/exam_marks/{markId}": {
+      "schema": "ExamMark",
+      "description": "Subject marks obtained by students in exams"
+    },
+    "/attendance/{attendanceId}": {
+      "schema": "AttendanceRecord",
+      "description": "Daily student attendance records"
+    },
+    "/fee_transactions/{transactionId}": {
+      "schema": "FeeTransaction",
+      "description": "Financial fee receipts and collection transactions"
+    },
+    "/subjects/{subjectId}": {
+      "schema": "Subject",
+      "description": "Class subjects and evaluation configs"
+    },
+    "/exams/{examId}": {
+      "schema": "Exam",
+      "description": "Examinations and terms"
+    },
+    "/settings/{settingId}": {
+      "schema": "SchoolSettings",
+      "description": "School institutional settings and configurations"
+    },
+    "/madrasas/{madrasaId}": {
+      "schema": "Madrasa",
+      "description": "Multi-tenant madrasa institutions and admin credentials"
+    }
+  }
+}

@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+@theme {
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #020617;
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bfdbfe;
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-blue-800: #1e40af;
+  --color-blue-900: #1e3a8a;
+  --color-blue-950: #172554;
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-rose-50: #fff1f2;
+  --color-rose-100: #fee2e2;
+  --color-rose-600: #e11d48;
+  --color-rose-800: #9f1239;
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-600: #d97706;
+  --color-amber-800: #92400e;
+}
+
+/* Official Unicode Bengali Font: SolaimanLipi (Primary Embed) */
+@font-face {
+  font-family: 'SolaimanLipi';
+  src: url('/fonts/SolaimanLipi.ttf') format('truetype'),
+       url('/assets/fonts/SolaimanLipi.ttf') format('truetype'),
+       local('SolaimanLipi'),
+       local('Solaiman Lipi');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SolaimanLipi';
+  src: url('/fonts/SolaimanLipi.ttf') format('truetype'),
+       url('/assets/fonts/SolaimanLipi.ttf') format('truetype'),
+       local('SolaimanLipi Bold'),
+       local('SolaimanLipi'),
+       local('Solaiman Lipi');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Official Arabic Font: Amiri (Primary Embed for Bismillah) */
+@font-face {
+  font-family: 'Amiri';
+  src: url('/fonts/Amiri.ttf') format('truetype'),
+       url('/assets/fonts/Amiri.ttf') format('truetype'),
+       local('Amiri');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Amiri';
+  src: url('/fonts/Amiri.ttf') format('truetype'),
+       url('/assets/fonts/Amiri.ttf') format('truetype'),
+       local('Amiri Bold'),
+       local('Amiri');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Desktop / Local Sutonny MJ Font Support (Legacy Bijoy fallback) */
+@font-face {
+  font-family: 'SutonnyMJ';
+  src: local('SutonnyMJ'),
+       local('Sutonny MJ'),
+       local('Sutonny'),
+       local('SUTONNYMJ');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SutonnyMJ';
+  src: local('SutonnyMJ Bold'),
+       local('Sutonny MJ Bold'),
+       local('SUTONNYMJ BOLD');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Official Elegant Calligraphy Font: Runethia for Certificate English Heading */
+@font-face {
+  font-family: 'Runethia';
+  src: url('/fonts/Runethia.otf') format('opentype'),
+       url('/assets/fonts/Runethia.otf') format('opentype'),
+       local('Runethia');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Runethia';
+  src: url('/fonts/Runethia.otf') format('opentype'),
+       url('/assets/fonts/Runethia.otf') format('opentype'),
+       local('Runethia Bold'),
+       local('Runethia');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-runethia {
+  font-family: 'Runethia', cursive, 'Playfair Display', serif;
+}
+
+/* Official "কি রাগ করলা মাত্রা" (FL Rag Korla Matra Unicode) from FontLipi for Certificate Madrasa Name */
+@font-face {
+  font-family: 'KiRagKorlaMatra';
+  src: url('/fonts/FL-Rag-Korla-Matra-Regular.ttf') format('truetype'),
+       url('/assets/fonts/FL-Rag-Korla-Matra-Regular.ttf') format('truetype'),
+       local('FL Rag Korla Matra Unicode'),
+       local('FLRagKorlaMatraUnicode');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KiRagKorlaMatra';
+  src: url('/fonts/FL-Rag-Korla-Matra-Regular.ttf') format('truetype'),
+       url('/assets/fonts/FL-Rag-Korla-Matra-Regular.ttf') format('truetype'),
+       local('FL Rag Korla Matra Unicode'),
+       local('FLRagKorlaMatraUnicode');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'FL Rag Korla Matra Unicode';
+  src: url('/fonts/FL-Rag-Korla-Matra-Regular.ttf') format('truetype'),
+       url('/assets/fonts/FL-Rag-Korla-Matra-Regular.ttf') format('truetype'),
+       local('FL Rag Korla Matra Unicode'),
+       local('FLRagKorlaMatraUnicode');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'FL Rag Korla Matra Unicode';
+  src: url('/fonts/FL-Rag-Korla-Matra-Regular.ttf') format('truetype'),
+       url('/assets/fonts/FL-Rag-Korla-Matra-Regular.ttf') format('truetype'),
+       local('FL Rag Korla Matra Unicode'),
+       local('FLRagKorlaMatraUnicode');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-rag-korla {
+  font-family: 'KiRagKorlaMatra', 'FL Rag Korla Matra Unicode', 'SolaimanLipi', serif !important;
+}
+
+/* Primary SolaimanLipi Font Class (Recommended for all Marksheets) */
+.font-solaiman {
+  font-family: 'SolaimanLipi', 'Noto Serif Bengali', 'Kalpurush', serif !important;
+}
+
+/* Enhanced Heavy Bold Page Heading */
+.page-heading {
+  font-family: 'SolaimanLipi', 'Noto Serif Bengali', 'Hind Siliguri', 'Kalpurush', serif !important;
+  font-weight: 900 !important;
+  color: #020617 !important;
+  letter-spacing: -0.02em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Arabic Bismillah Typography: Strict RTL, Harakat Support, Zero Letter-Spacing */
+.font-arabic-bismillah {
+  font-family: 'Amiri', 'Noto Naskh Arabic', 'Scheherazade New', 'Traditional Arabic', serif !important;
+  direction: rtl !important;
+  unicode-bidi: isolate !important;
+  letter-spacing: 0 !important;
+  word-spacing: 2px !important;
+}
+
+/* Official SutonnySushreeMJ OpenType Unicode Font for Madrasa Name on Certificates & Documents */
+@font-face {
+  font-family: 'SutonnySushreeMJ';
+  src: url('/fonts/SutonnySushreeOMJ.ttf') format('truetype'),
+       url('/assets/fonts/SutonnySushreeOMJ.ttf') format('truetype'),
+       local('SutonnySushreeOMJ'),
+       local('SutonnySushreeMJ');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-sutonny-sushree {
+  font-family: 'SutonnySushreeMJ', 'SolaimanLipi', 'Noto Serif Bengali', serif !important;
+  font-weight: 700;
+}
+
+/* Sutonny MJ Bijoy Typography */
+.font-sutonny {
+  font-family: 'SutonnyMJ', 'Sutonny MJ', 'Sutonny', 'SolaimanLipi', 'Noto Serif Bengali', serif !important;
+}
+
+/* Unicode Classical Madrasa Serif Typography */
+.font-marksheet-serif {
+  font-family: 'SolaimanLipi', 'Noto Serif Bengali', 'Kalpurush', serif !important;
+}
+
+/* Modern Unicode Sans Typography */
+.font-marksheet-sans {
+  font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif !important;
+}
+
+@media print {
+  @page {
+    size: 210mm 297mm;
+    margin: 0;
+  }
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    max-height: 297mm !important;
+    overflow: hidden !important;
+  }
+  header, aside, nav, .print\:hidden {
+    display: none !important;
+  }
+
+  /* Isolate and strictly format #marksheet-content-node as a single A4 page */
+  body:has(#marksheet-content-node) {
+    overflow: hidden !important;
+  }
+  body:has(#marksheet-content-node) > *:not(:has(#marksheet-content-node)) {
+    display: none !important;
+  }
+
+  #marksheet-content-node {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    box-sizing: border-box !important;
+    padding: 6mm 7mm !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    page-break-before: avoid !important;
+    page-break-after: avoid !important;
+    page-break-inside: avoid !important;
+    break-before: avoid !important;
+    break-after: avoid !important;
+    break-inside: avoid !important;
+    font-family: 'SolaimanLipi', 'Noto Serif Bengali', serif !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  #printable-receipt-area,
+  #marksheet-print-area,
+  #tabulation-print-area {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    font-family: 'SolaimanLipi', 'Noto Serif Bengali', serif !important;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marquee 24s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}

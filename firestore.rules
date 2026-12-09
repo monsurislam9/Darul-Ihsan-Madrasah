@@ -1,0 +1,74 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Connection test document
+    match /test/connection {
+      allow read, write: if true;
+    }
+
+    // School Settings
+    match /settings/{settingId} {
+      allow read, write: if true;
+    }
+
+    // Students
+    match /students/{studentId} {
+      allow read, write: if true;
+    }
+
+    // Teachers
+    match /teachers/{teacherId} {
+      allow read, write: if true;
+    }
+
+    // Exam Marks
+    match /exam_marks/{markId} {
+      allow read, write: if true;
+    }
+
+    // Attendance
+    match /attendance/{attendanceId} {
+      allow read, write: if true;
+    }
+
+    // Teacher Attendance
+    match /teacher_attendance/{id} {
+      allow read, write: if true;
+    }
+
+    // Fee Transactions
+    match /fee_transactions/{transactionId} {
+      allow read, write: if true;
+    }
+
+    // Subjects
+    match /subjects/{subjectId} {
+      allow read, write: if true;
+    }
+
+    // Exams
+    match /exams/{examId} {
+      allow read, write: if true;
+    }
+
+    // Guardian Requests
+    match /guardian_requests/{requestId} {
+      allow read, write: if true;
+    }
+
+    // Audit Logs
+    match /audit_logs/{logId} {
+      allow read, write: if true;
+    }
+
+    // Madrasas (Multi-Tenant)
+    match /madrasas/{madrasaId} {
+      allow read, write: if true;
+    }
+  }
+}
